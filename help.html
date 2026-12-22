@@ -24,39 +24,27 @@
     <section class="screen-head">
       <p class="screen-head__eyebrow">Помощь</p>
       <h1 class="screen-head__title">Вопросы и ответы</h1>
-      <p class="screen-head__sub">Ответы на частые вопросы и контакты поддержки</p>
+      <p class="screen-head__sub">Инструкции будут добавлены по мере готовности</p>
     </section>
 
-    <section class="faq">
+    <section class="faq" aria-label="Частые вопросы">
       <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как подключиться к AnthraVPN?</span>
+        <span class="faq__q">Как подключиться?</span>
         <span class="faq__chev">›</span>
       </button>
-      <div class="faq__a">Запустите бот, нажмите «Подключиться» — он выдаст короткий способ подключения за 30 секунд. На iPhone и Android всё происходит автоматически, на Windows и macOS — клик по файлу.</div>
+      <div class="faq__a">Инструкция будет опубликована в ближайшем обновлении.</div>
 
       <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Почему не работает подключение?</span>
+        <span class="faq__q">Как подключить устройство?</span>
         <span class="faq__chev">›</span>
       </button>
-      <div class="faq__a">Проверьте, что подключение не истекло. Если истекло — пройдите процесс подключения заново через бот. Если не истекло, попробуйте перезапустить подключение: отключите и включите заново.</div>
+      <div class="faq__a">Инструкция будет опубликована в ближайшем обновлении.</div>
 
       <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как подключить новое устройство?</span>
+        <span class="faq__q">Как оформить подписку?</span>
         <span class="faq__chev">›</span>
       </button>
-      <div class="faq__a">Подключено несколько устройств — можно отключить одно и подключить другое. Войдите в «Устройства», нажмите на устройство и выберите «Отключить».</div>
-
-      <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как изменить подключение?</span>
-        <span class="faq__chev">›</span>
-      </button>
-      <div class="faq__a">Если заметили проблему — напишите в поддержку, ответ придёт в Telegram. Если вопрос закрыт, ничего делать не нужно.</div>
-
-      <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Поддержка доступна 24/7?</span>
-        <span class="faq__chev">›</span>
-      </button>
-      <div class="faq__a">Да, бот поддерживает диалог в любое время. Если вопрос не решён ботом, нажмите «Написать нам» — тикет придёт техподдержке, ответ придет в Telegram.</div>
+      <div class="faq__a">Стартовый экран покажет ссылку «Оплатить подписку», когда подключение будет готово.</div>
     </section>
 
     <a class="btn btn--primary btn--support" href="#">
@@ -68,7 +56,7 @@
   <nav class="tabbar" aria-label="Главная">
     <a class="tab" href="index.html">Главная</a>
     <a class="tab" href="devices.html">Устройства</a>
-    <a class="tab tab--active" href="#">Помощь</a>
+    <a class="tab tab--active" href="help.html">Помощь</a>
   </nav>
 </div>
 
@@ -78,11 +66,11 @@ document.querySelectorAll('.faq__item').forEach(btn => {
     const isOpen = btn.getAttribute('aria-expanded') === 'true';
     document.querySelectorAll('.faq__item').forEach(b => {
       b.setAttribute('aria-expanded', 'false');
-      b.nextElementSibling && (b.nextElementSibling.style.display = 'none');
+      if (b.nextElementSibling) b.nextElementSibling.style.display = 'none';
     });
     if (!isOpen) {
       btn.setAttribute('aria-expanded', 'true');
-      btn.nextElementSibling && (btn.nextElementSibling.style.display = 'block');
+      if (btn.nextElementSibling) btn.nextElementSibling.style.display = 'block';
     }
   });
 });

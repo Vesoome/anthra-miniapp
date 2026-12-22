@@ -19,42 +19,192 @@
   </header>
 
   <main class="content">
-    <section class="hero">
-      <p class="hero__eyebrow">Ваш личный кабинет</p>
-      <h1 class="hero__title">AnthraVPN</h1>
-      <p class="hero__sub">Твой личный кабинет</p>
+    <section class="status-banner" aria-label="Статус подписки">
+      <div class="status-banner__top">
+        <div>
+          <p class="status-banner__label">Статус подписки</p>
+          <p class="status-banner__value is-empty" id="status-value">Неактивна</p>
+        </div>
+        <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+      </div>
+      <p class="status-banner__foot" id="status-foot">Подписка не оформлена — нажмите «Оплатить подписку», чтобы начать.</p>
     </section>
 
-    
-
-    <section class="quick">
-      <a class="quick__link" href="devices.html">
-        <span class="quick__num">01</span>
-        <span class="quick__text"><strong>Подключить</strong><small>Подключение на этом устройстве</small></span>
-      </a>
-      <a class="quick__link" href="devices.html">
-        <span class="quick__num">02</span>
-        <span class="quick__text"><strong>Мои устройства</strong><small>Все подключённые устройства</small></span>
-      </a>
-      <a class="quick__link" href="help.html">
-        <span class="quick__num">03</span>
-        <span class="quick__text"><strong>Помощь</strong><small>FAQ и контакты поддержки</small></span>
-      </a>
+    <section class="chips" aria-label="Параметры">
+      <div class="chip">
+        <span class="chip__label">Тариф</span>
+        <span class="chip__value" id="chip-plan">—</span>
+      </div>
+      <div class="chip">
+        <span class="chip__label">Устройств</span>
+        <span class="chip__value" id="chip-devices">0 / —</span>
+      </div>
+      <div class="chip">
+        <span class="chip__label">Действует до</span>
+        <span class="chip__value" id="chip-until">—</span>
+      </div>
     </section>
 
-    <button class="btn btn--primary" type="button">
-      Как подключиться
-      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+    <section class="balance-card" aria-label="Баланс и подписка">
+      <div class="balance-row">
+        <span class="balance-row__label">Баланс</span>
+        <span class="balance-row__value" id="balance-value">0 ₽</span>
+      </div>
+      <div class="balance-row">
+        <span class="balance-row__label">Следующее списание</span>
+        <span class="balance-row__value" id="next-charge">—</span>
+      </div>
+    </section>
 
-    <p class="note">Если не получается — зайдите в Помощь, там есть всё.</p>
+    <div class="cta-grid">
+      <button class="btn btn--primary" type="button" id="btn-pay">Оплатить подписку</button>
+      <button class="btn btn--ghost" type="button" id="btn-manage">Управление подпиской</button>
+    </div>
+
+    <section class="account-list" aria-label="Аккаунт">
+      <a class="account-row" href="#">
+        <div>
+          <p class="account-row__label">Привязка</p>
+          <p class="account-row__sub">Telegram · —</p>
+        </div>
+        <span class="account-row__right">›</span>
+      </a>
+    </section>
   </main>
 
   <nav class="tabbar" aria-label="Главная">
-    <a class="tab tab--active" href="#">Главная</a>
+    <a class="tab tab--active" href="index.html">Главная</a>
     <a class="tab" href="devices.html">Устройства</a>
     <a class="tab" href="help.html">Помощь</a>
   </nav>
 </div>
+
+<!-- Modal: выбор тарифа + способ оплаты -->
+<div class="modal" id="modal-pay" role="dialog" aria-modal="true" aria-labelledby="modal-pay-title">
+  <div class="modal__sheet">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-pay-title">Оплата подписки</h2>
+      <button class="modal__close" type="button" data-close="modal-pay" aria-label="Закрыть">×</button>
+    </div>
+    <p class="modal__sub">Выберите тариф и способ оплаты. Цены и сроки — макет, данные под будущий API.</p>
+
+    <p class="modal__label">Тариф</p>
+    <div class="tariff-grid" id="tariff-grid">
+      <div class="tariff-card" data-tariff="basic">
+        <div class="tariff-card__head"><span class="tariff-card__name">Базовый</span><span class="tariff-card__price">— ₽</span></div>
+        <div class="tariff-card__meta"><span>1 устройство</span><span>Срок: —</span></div>
+      </div>
+      <div class="tariff-card" data-tariff="standard">
+        <div class="tariff-card__head"><span class="tariff-card__name">Стандартный</span><span class="tariff-card__price">— ₽</span></div>
+        <div class="tariff-card__meta"><span>5 устройств</span><span>Срок: —</span></div>
+      </div>
+      <div class="tariff-card" data-tariff="premium">
+        <div class="tariff-card__head"><span class="tariff-card__name">Премиум</span><span class="tariff-card__price">— ₽</span></div>
+        <div class="tariff-card__meta"><span>До 10 устройств</span><span>Срок: —</span></div>
+      </div>
+    </div>
+
+    <p class="modal__label">Способ оплаты</p>
+    <div class="tariff-grid" id="pay-method-grid">
+      <div class="pay-method" data-pay="stars">
+        <div><p class="pay-method__name">Telegram Stars</p><p class="pay-method__sub">Внутри Telegram</p></div>
+        <span class="pay-method__check"></span>
+      </div>
+      <div class="pay-method" data-pay="sbp">
+        <div><p class="pay-method__name">СБП</p><p class="pay-method__sub">Система быстрых платежей</p></div>
+        <span class="pay-method__check"></span>
+      </div>
+      <div class="pay-method" data-pay="card">
+        <div><p class="pay-method__name">Карта</p><p class="pay-method__sub">Visa / Mastercard</p></div>
+        <span class="pay-method__check"></span>
+      </div>
+      <div class="pay-method" data-pay="crypto">
+        <div><p class="pay-method__name">Крипта</p><p class="pay-method__sub">USDT / BTC / ETH</p></div>
+        <span class="pay-method__check"></span>
+      </div>
+    </div>
+
+    <button class="btn btn--primary btn--disabled" type="button" id="btn-pay-confirm" disabled>Оплатить</button>
+    <p class="modal__sub">Кнопка заглушена — оплата подключится с бэкендом. Никаких реальных списаний.</p>
+  </div>
+</div>
+
+<!-- Modal: управление подпиской -->
+<div class="modal" id="modal-manage" role="dialog" aria-modal="true" aria-labelledby="modal-manage-title">
+  <div class="modal__sheet">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-manage-title">Управление подпиской</h2>
+      <button class="modal__close" type="button" data-close="modal-manage" aria-label="Закрыть">×</button>
+    </div>
+
+    <div class="manage-row">
+      <div class="manage-row__top">
+        <span class="manage-row__label">Текущий тариф</span>
+        <span class="manage-row__value" id="manage-plan">—</span>
+      </div>
+      <div class="manage-row__top">
+        <span class="manage-row__label">Дата следующего списания</span>
+        <span class="manage-row__value" id="manage-next">—</span>
+      </div>
+      <div class="manage-row__top" style="gap: 14px">
+        <span class="manage-row__label" style="text-transform: none; color: var(--text)">Автопродление</span>
+        <label class="switch"><input type="checkbox" id="manage-auto-renew" checked disabled></label>
+      </div>
+    </div>
+
+    <div class="cta-grid">
+      <button class="btn btn--primary btn--disabled" type="button" disabled>Продлить</button>
+      <button class="btn btn--ghost" type="button" id="btn-change-tariff">Сменить тариф</button>
+    </div>
+
+    <p class="modal__label">История оплат</p>
+    <div class="history-empty" id="history-empty">История пуста — оплаты появятся после первой покупки.</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const openMap = { 'btn-pay': 'modal-pay', 'btn-manage': 'modal-manage' };
+  Object.keys(openMap).forEach(btnId => {
+    const btn = document.getElementById(btnId);
+    if (btn) btn.addEventListener('click', () => {
+      document.getElementById(openMap[btnId]).classList.add('is-open');
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById(btn.getAttribute('data-close')).classList.remove('is-open');
+    });
+  });
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', e => {
+      if (e.target === modal) modal.classList.remove('is-open');
+    });
+  });
+
+  // Tariff + payment selection (visual only, no API)
+  const tariffCards = document.querySelectorAll('#tariff-grid .tariff-card');
+  tariffCards.forEach(card => {
+    card.addEventListener('click', () => {
+      tariffCards.forEach(c => c.classList.remove('is-selected'));
+      card.classList.add('is-selected');
+    });
+  });
+  const payMethods = document.querySelectorAll('#pay-method-grid .pay-method');
+  payMethods.forEach(m => {
+    m.addEventListener('click', () => {
+      payMethods.forEach(x => x.classList.remove('is-selected'));
+      m.classList.add('is-selected');
+    });
+  });
+
+  // "Сменить тариф" closes management modal and opens payment modal
+  const btnChange = document.getElementById('btn-change-tariff');
+  if (btnChange) btnChange.addEventListener('click', () => {
+    document.getElementById('modal-manage').classList.remove('is-open');
+    document.getElementById('modal-pay').classList.add('is-open');
+  });
+})();
+</script>
 </body>
 </html>

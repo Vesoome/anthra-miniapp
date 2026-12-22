@@ -24,76 +24,27 @@
     <section class="screen-head">
       <p class="screen-head__eyebrow">Устройства</p>
       <h1 class="screen-head__title">Подключённые</h1>
-      <p class="screen-head__sub">5 устройств подключено · лимит 5</p>
+      <p class="screen-head__sub" id="devices-sub">Лимит: —</p>
     </section>
 
-    <section class="device-list">
-      <div class="device device--current">
-        <div class="device__icon">
-          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="4" width="20" height="13" rx="2.5" fill="none" stroke="#8B5CF6" stroke-width="1.8"/><path d="M9 21h6" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <div class="device__meta">
-          <p class="device__name">MacBook Pro</p>
-          <p class="device__info">macOS · 85.212.44.18 · 12 мин назад</p>
-        </div>
-        <span class="badge badge--green">Активно</span>
+    <section class="empty-state" aria-label="Нет устройств">
+      <div class="empty-state__icon">
+        <svg viewBox="0 0 24 24" width="30" height="30"><rect x="2" y="3" width="20" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </div>
-
-      <div class="device">
-        <div class="device__icon">
-          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="#8B5CF6" stroke-width="1.8"/><path d="M10 18h4" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <div class="device__meta">
-          <p class="device__name">iPhone 14</p>
-          <p class="device__info">iOS 18 · 94.104.52.11 · 2 ч назад</p>
-        </div>
-        <span class="badge badge--violet">Подключено</span>
-      </div>
-
-      <div class="device">
-        <div class="device__icon">
-          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="none" stroke="#8B5CF6" stroke-width="1.8"/><path d="M10 18h4" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
-        <div class="device__meta">
-          <p class="device__name">Android</p>
-          <p class="device__info">Android 14 · 92.74.10.8 · вчера</p>
-        </div>
-        <span class="badge badge--violet">Подключено</span>
-      </div>
-
-      <div class="device">
-        <div class="device__icon">
-          <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="8" fill="none" stroke="#8B5CF6" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="device__meta">
-          <p class="device__name">Apple Watch</p>
-          <p class="device__info">WatchOS 11 · 103.36.80.2 · 3 дня назад</p>
-        </div>
-        <span class="badge badge--muted">В очереди</span>
-      </div>
-
-      <div class="device">
-        <div class="device__icon">
-          <svg viewBox="0 0 24 24" width="26" height="26"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="none" stroke="#8B5CF6" stroke-width="1.8"/><path d="M8 9l-3 3 3 3" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="device__meta">
-          <p class="device__name">Windows PC</p>
-          <p class="device__info">Windows 11 · 178.128.22.9 · 5 дней назад</p>
-        </div>
-        <span class="badge badge--muted">В очереди</span>
-      </div>
+      <p class="empty-state__title">Устройств пока нет</p>
+      <p class="empty-state__text">Подключите первое устройство после оформления подписки.</p>
     </section>
 
     <section class="action-card">
-      <p class="action-card__title">Подключений: 5 / 5</p>
-      <p class="action-card__text">Все места заняты. Можно отключить одно для подключения другого, или оставить прежнее.</p>
-      <button class="btn btn--primary" type="button">Подключить новое</button>
+      <p class="action-card__title">Лимит: <span id="limit-value">—</span></p>
+      <p class="action-card__text">Все места заняты — или подписка не оформлена.</p>
+      <button class="btn btn--primary btn--disabled" type="button" disabled>Подключить новое</button>
     </section>
   </main>
 
   <nav class="tabbar" aria-label="Главная">
     <a class="tab" href="index.html">Главная</a>
-    <a class="tab tab--active" href="#">Устройства</a>
+    <a class="tab tab--active" href="devices.html">Устройства</a>
     <a class="tab" href="help.html">Помощь</a>
   </nav>
 </div>

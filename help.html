@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AnthraVPN · Помощь</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="app__header">
+    <a class="back" href="index.html" aria-label="Назад">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Назад</span>
+    </a>
+    <div class="brand">
+      <img src="bot_avatar_128.png" alt="AnthraVPN" class="brand__mark brand__mark--sm">
+      <span class="brand__name brand__name--sm">Anthra<em>VPN</em></span>
+    </div>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </header>
+
+  <main class="content">
+    <section class="screen-head">
+      <p class="screen-head__eyebrow">Помощь</p>
+      <h1 class="screen-head__title">Вопросы и ответы</h1>
+      <p class="screen-head__sub">Ответы на частые вопросы и контакты поддержки</p>
+    </section>
+
+    <section class="faq">
+      <button class="faq__item" type="button" aria-expanded="false">
+        <span class="faq__q">Как подключиться к AnthraVPN?</span>
+        <span class="faq__chev">›</span>
+      </button>
+      <div class="faq__a">Запустите бот, нажмите «Подключиться» — он выдаст короткий способ подключения за 30 секунд. На iPhone и Android всё происходит автоматически, на Windows и macOS — клик по файлу.</div>
+
+      <button class="faq__item" type="button" aria-expanded="false">
+        <span class="faq__q">Почему не работает подключение?</span>
+        <span class="faq__chev">›</span>
+      </button>
+      <div class="faq__a">Проверьте, что подключение не истекло. Если истекло — пройдите процесс подключения заново через бот. Если не истекло, попробуйте перезапустить подключение: отключите и включите заново.</div>
+
+      <button class="faq__item" type="button" aria-expanded="false">
+        <span class="faq__q">Как подключить новое устройство?</span>
+        <span class="faq__chev">›</span>
+      </button>
+      <div class="faq__a">Подключено несколько устройств — можно отключить одно и подключить другое. Войдите в «Устройства», нажмите на устройство и выберите «Отключить».</div>
+
+      <button class="faq__item" type="button" aria-expanded="false">
+        <span class="faq__q">Как изменить подключение?</span>
+        <span class="faq__chev">›</span>
+      </button>
+      <div class="faq__a">Если заметили проблему — напишите в поддержку, ответ придёт в Telegram. Если вопрос закрыт, ничего делать не нужно.</div>
+
+      <button class="faq__item" type="button" aria-expanded="false">
+        <span class="faq__q">Поддержка доступна 24/7?</span>
+        <span class="faq__chev">›</span>
+      </button>
+      <div class="faq__a">Да, бот поддерживает диалог в любое время. Если вопрос не решён ботом, нажмите «Написать нам» — тикет придёт техподдержке, ответ придет в Telegram.</div>
+    </section>
+
+    <a class="btn btn--primary btn--support" href="#">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+      Написать нам
+    </a>
+  </main>
+
+  <nav class="tabbar" aria-label="Главная">
+    <a class="tab" href="index.html">Главная</a>
+    <a class="tab" href="devices.html">Устройства</a>
+    <a class="tab tab--active" href="#">Помощь</a>
+  </nav>
+</div>
+
+<script>
+document.querySelectorAll('.faq__item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq__item').forEach(b => {
+      b.setAttribute('aria-expanded', 'false');
+      b.nextElementSibling && (b.nextElementSibling.style.display = 'none');
+    });
+    if (!isOpen) {
+      btn.setAttribute('aria-expanded', 'true');
+      btn.nextElementSibling && (btn.nextElementSibling.style.display = 'block');
+    }
+  });
+});
+</script>
+</body>
+</html>

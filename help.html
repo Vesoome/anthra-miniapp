@@ -3,14 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E17">
 <title>AnthraVPN · Помощь</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="splash" id="splash" role="status" aria-label="Загрузка">
+  <img src="logo-mark.png" alt="" class="splash__logo">
+  <p class="splash__name">Anthra<em>VPN</em></p>
+  <p class="splash__label">Загружаем…</p>
+  <div class="splash__bar" aria-hidden="true"><span></span></div>
+</div>
+
 <div class="app">
   <header class="app__header">
     <a class="back" href="index.html" aria-label="Назад">
-      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
       <span>Назад</span>
     </a>
     <div class="brand">
@@ -23,57 +32,38 @@
   <main class="content">
     <section class="screen-head">
       <p class="screen-head__eyebrow">Помощь</p>
-      <h1 class="screen-head__title">Вопросы и ответы</h1>
-      <p class="screen-head__sub">Инструкции будут добавлены по мере готовности</p>
+      <h1 class="screen-head__title">Помощь</h1>
+      <p class="screen-head__sub">Отвечаем в Telegram</p>
     </section>
 
-    <section class="faq" aria-label="Частые вопросы">
-      <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как подключиться?</span>
-        <span class="faq__chev">›</span>
-      </button>
-      <div class="faq__a">Инструкция будет опубликована в ближайшем обновлении.</div>
-
-      <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как подключить устройство?</span>
-        <span class="faq__chev">›</span>
-      </button>
-      <div class="faq__a">Инструкция будет опубликована в ближайшем обновлении.</div>
-
-      <button class="faq__item" type="button" aria-expanded="false">
-        <span class="faq__q">Как оформить подписку?</span>
-        <span class="faq__chev">›</span>
-      </button>
-      <div class="faq__a">Стартовый экран покажет ссылку «Оплатить подписку», когда подключение будет готово.</div>
+    <section class="help-card">
+      <div class="help-card__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 11.6a7.6 7.6 0 0 1-7.6 7.6H5l-1.5 1.5V11.6a7.6 7.6 0 0 1 7.6-7.6h1.9a7.6 7.6 0 0 1 7.5 7.6Z"/></svg>
+      </div>
+      <p class="help-card__title">Нужна помощь?</p>
+      <p class="help-card__text">Напишите нам — специалист подключится к диалогу и поможет с оплатой, ключом или настройкой.</p>
     </section>
 
-    <a class="btn btn--primary btn--support" href="#">
-      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
-      Написать нам
-    </a>
+    <a class="btn btn--primary" href="https://t.me/anthravpnbot" target="_blank" rel="noopener" data-support>Написать нам</a>
+    <p class="note">Откроется чат с ботом в Telegram</p>
   </main>
 
-  <nav class="tabbar" aria-label="Главная">
-    <a class="tab" href="devices.html">Устройства</a>
-    <a class="tab" href="index.html">Главная</a>
-    <a class="tab tab--active" href="help.html">Помощь</a>
+  <nav class="tabbar" aria-label="Разделы">
+    <a class="tab" href="devices.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2.2"/><path d="M8 20h8"/></svg>
+      <span>Устройства</span>
+    </a>
+    <a class="tab" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10.6 12 4l8 6.6V20a1 1 0 0 1-1 1h-4.6v-5.8H9.6V21H5a1 1 0 0 1-1-1Z"/></svg>
+      <span>Главная</span>
+    </a>
+    <a class="tab tab--active" href="help.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 11.6a7.6 7.6 0 0 1-7.6 7.6H5l-1.5 1.5V11.6a7.6 7.6 0 0 1 7.6-7.6h1.9a7.6 7.6 0 0 1 7.5 7.6Z"/></svg>
+      <span>Помощь</span>
+    </a>
   </nav>
 </div>
 
-<script>
-document.querySelectorAll('.faq__item').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const isOpen = btn.getAttribute('aria-expanded') === 'true';
-    document.querySelectorAll('.faq__item').forEach(b => {
-      b.setAttribute('aria-expanded', 'false');
-      if (b.nextElementSibling) b.nextElementSibling.style.display = 'none';
-    });
-    if (!isOpen) {
-      btn.setAttribute('aria-expanded', 'true');
-      if (btn.nextElementSibling) btn.nextElementSibling.style.display = 'block';
-    }
-  });
-});
-</script>
+<script src="app.js"></script>
 </body>
 </html>

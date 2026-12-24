@@ -173,7 +173,7 @@
     reset.className = 'setting-link';
     reset.type = 'button';
     reset.id = 'reset-terms';
-    reset.textContent = 'Сбросить согласия (демо)';
+    reset.textContent = 'Сбросить согласия';
 
     inner.appendChild(head);
     inner.appendChild(row);
@@ -229,7 +229,6 @@
         '<p class="gate__text">Чтобы открыть приложение, примите пользовательское соглашение и политику конфиденциальности в боте.</p>' +
         '<a class="btn btn--primary" href="' + SUPPORT_URL + '" target="_blank" rel="noopener" data-support>Открыть бота</a>' +
         '<button class="btn btn--ghost" type="button" id="gate-accept">Я принял — продолжить</button>' +
-        '<p class="gate__hint">Демо-режим: реальная проверка появится после подключения бэкенда.</p>' +
       '</div>';
     document.body.appendChild(gate);
     gate.querySelector('#gate-accept').addEventListener('click', function () {
@@ -253,7 +252,7 @@
     }
   });
 
-  /* ---------- Выбор тарифа и способа оплаты (витрина) ---------- */
+  /* ---------- Выбор способа оплаты ---------- */
   function bindSelect(selector) {
     var items = Array.prototype.slice.call(document.querySelectorAll(selector));
     if (!items.length) return;
